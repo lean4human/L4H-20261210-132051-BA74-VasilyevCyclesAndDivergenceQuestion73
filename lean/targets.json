@@ -24,6 +24,30 @@
           "value": "原文可在一个有界映射中实现无穷多个指定周期。本题考察同一组步进方向能否使无限多个周期与一条趋于无穷大的轨道共存。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest positive input has successors U(1) = 2 and D(1) = 1. Positive fixed points count as cycles. The positivity guard excludes zero.",
+        "correspondence": {
+          "conclusion": "One S yields an orbit tending to positive infinity and infinitely many cycles with cyclic rotations identified.",
+          "correspondence": "Lean represents positivity by 0 < x, ceiling steps by natural division, divergence by iteration and Tendsto atTop atTop, and distinct cycles by the infinite periodicOrbit image.",
+          "definitions": "The positive domain is introduced on p. 1. Definition 1.1 gives the ceiling steps and membership rule. The orbit paragraph on p. 2 and the cycle argument on p. 7 fix the remaining conventions.",
+          "hypotheses": "S ranges over arbitrary subsets of the positive integers. The orbit starts at a positive natural, and the cycles counted have positive representatives.",
+          "reviewer": "site-review-Y3nwZG72MfqXLeIn_jX9jAvJwZxrM4nzenTzv4HEFBg",
+          "scope": "Question 7.3 is one existential coexistence claim. The reference to Remark 4.4 repeats it. Questions 7.7 and 7.8 address force-divergence and probability, respectively.",
+          "source_statement": "Question 7.3 on p. 32 of arXiv:2611.20344v2 asks “Is there a map with infinitely many cycles and a divergent orbit (Theorem 4.4)?” The reference points to the item printed as Remark 4.4 on pp. 18–19."
+        },
+        "dependencies": "The target defines the map locally and uses Mathlib.Dynamics.PeriodicPts.Defs and Mathlib.Order.Filter.AtTopBot.Basic. The affirmative solution invokes the fixed TrureTuring declaration.",
+        "domains": "The Nat-valued map preserves positive inputs for either step. Iteration uses natural time starting at zero, and each positive return time is a natural.",
+        "evidence": {
+          "audit_sha256": "1f010695df33dfd1d32b3ab738ff347fe68fbad36c3cb57618b27f55cadb09a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "397bd4e7851936fc25122fb57e9d94fb1d2b419ffaeff1f56918f46f26de3248"
+        },
+        "nonvacuity": "The all-down and all-up maps realize a cycle and a divergent orbit, respectively. The fixed TrureTuring result supplies a common S for the two full requirements.",
+        "preparer": "site-publication-321a74984e4daf7c5b5063acc085e8b7bd64d3f1",
+        "reviewer": "site-review-Y3nwZG72MfqXLeIn_jX9jAvJwZxrM4nzenTzv4HEFBg",
+        "source_sha256": "7b77592eb14f7789e1c1e252eff9041785189a116ea2681084352ac9a558ff15",
+        "target_digest": "e21b38a963795351e79eeb8e548949af2d87b5585935e6e96ee8faeff5d36a00"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "321a74984e4daf7c5b5063acc085e8b7bd64d3f1",
         "sha256": "7b77592eb14f7789e1c1e252eff9041785189a116ea2681084352ac9a558ff15"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e21b38a963795351e79eeb8e548949af2d87b5585935e6e96ee8faeff5d36a00"
     }
   }
