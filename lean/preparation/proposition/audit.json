@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positivity guards exclude zero from the starts and cycle representatives. One is the least permitted state.",
+      "clause": "positive-domain",
+      "conclusion": "Every iterate from a positive seed stays positive since ceiling division by two sends a positive numerator to at least one.",
+      "definitions": "Lean uses ambient naturals with 0 < x for P, exactly the positive integers enumerated in the manuscript.",
+      "dependencies": "Definition 1.1 uses the positive integers introduced on the previous page. Lean supplies the natural-number order.",
+      "hypotheses": "The chosen S must be a subset of P. Both step functions preserve P.",
+      "nonvacuity": "The domain contains one and every larger integer, so the start and cycle restrictions have genuine instances.",
+      "quantifiers": "The state space for every S and every orbit is the set of positive integers introduced on p. 1.",
+      "scope_and_credit": "This is the paper’s state space for Question 7.3, with the ambient encoding used in the fixed TrureTuring step definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest positive input, U(1) = 2 and D(1) = 1. At x = 2, U(2) = 3 and D(2) = 1.",
+      "clause": "rounded-steps",
+      "conclusion": "The display equalities U(x) = x + ceil(x/2) and D(x) = x - floor(x/2) follow by writing x as 2k or 2k+1.",
+      "definitions": "For a natural m, floor((m+1)/2) equals ceil(m/2) by parity. Apply this to m = 3x and m = x.",
+      "dependencies": "The manuscript uses Definition 1.1 and its following paragraph. Lean uses multiplication, addition and natural division.",
+      "hypotheses": "Lean natural division takes the lower integer quotient after adding one to each numerator.",
+      "nonvacuity": "Both rounded formulas preserve positivity on P, and the values at one give distinct possible successors.",
+      "quantifiers": "Both equations define a step for every positive input, irrespective of its membership in S.",
+      "scope_and_credit": "The rounded steps are Vasilyev’s rules, with the same expressions as the fixed TrureTuring step definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set gives the all-down map. Taking S = P gives the all-up map. At one, membership decides between two and one.",
+      "clause": "membership-map",
+      "conclusion": "One chosen set fixes the step directions for every trajectory and cycle, including repeated visits to the same state.",
+      "definitions": "Membership x ∈ S selects U and its complementary case selects D. Lean uses classical membership to make the choice.",
+      "dependencies": "This is equation (1.1) of Definition 1.1, using the rounded steps and Lean set membership.",
+      "hypotheses": "The subset condition fixes the allowable parameters. Positivity of each branch gives the stated codomain.",
+      "nonvacuity": "Both branches are realized by allowable choices of S, with no regularity or decidability restriction on the subset.",
+      "quantifiers": "Every S contained in P determines one map on P with one specified successor at each positive input.",
+      "scope_and_credit": "Vasilyev permits arbitrary positive-integer subsets in Question 7.3. The fixed TrureTuring module uses the identical selector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A fixed point fails the limit condition. Weak lower bounds in atTop give strict lower bounds on naturals by using b+1.",
+      "clause": "divergent-orbit",
+      "conclusion": "The p. 2 orbit paragraph equates divergence with tending to infinity. A repeated state would give an eventual cycle.",
+      "definitions": "The iterate at time zero is the identity, and natural atTop on both sides of Tendsto gives eventual passage of every bound.",
+      "dependencies": "Natural atTop and Tendsto use Mathlib.Order.Filter.AtTopBot.Basic. The sequence uses the locally defined map.",
+      "hypotheses": "The sequence starts in P and its terms remain in P by closure of both steps.",
+      "nonvacuity": "The all-up map has U(x) > x on P and gives divergent orbits. The fixed coexistence witness uses x = 1.",
+      "quantifiers": "For the selected S there exists a positive seed x. For every bound b there is a time N with all n ≥ N above b.",
+      "scope_and_credit": "Question 7.3 permits any positive seed. The fixed TrureTuring theorem supplies the particular seed one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive fixed point contributes one singleton cycle. Period zero supplies no periodicity witness and zero is outside P.",
+      "clause": "distinct-cycles",
+      "conclusion": "On a deterministic map the vertex set of a periodic orbit determines its cyclic order, so the infinite image counts distinct cycles.",
+      "definitions": "The least positive period gives a tuple of distinct successive vertices. Its rotations give the same periodic orbit.",
+      "dependencies": "The p. 2 orbit paragraph starts the tuple at its least vertex, and the p. 7 cycle argument proves equality or disjointness.",
+      "hypotheses": "A representative x must be positive and admit a positive return time. The least such time exists in the natural numbers.",
+      "nonvacuity": "Rotating a tuple keeps its orbit set. Two cycles with a shared vertex follow identical successors and give the same orbit set.",
+      "quantifiers": "For the same S, the image of all positive periodic points under periodicOrbit must be infinite.",
+      "scope_and_credit": "The cycle criterion formalizes Vasilyev’s convention and matches the periodicOrbit image in the fixed TrureTuring Question73.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Remark 4.4 treats finite cycle counts with divergent classes. Proposition 4.3 realizes infinitely many cycles in a bounded map.",
+      "clause": "simultaneous-existence",
+      "conclusion": "The existence proposition captures the yes-or-no question about simultaneous divergence and infinitely many distinct cycles.",
+      "definitions": "The subset gives the function T_S of Definition 1.1 and both conjuncts use exactly that function.",
+      "dependencies": "The target uses the rounded steps, membership selection, natural atTop and the image under periodicOrbit.",
+      "hypotheses": "The parameter restriction is S ⊆ P. The divergent seed and each cycle representative lie in P.",
+      "nonvacuity": "These source results isolate the coexistence requirement. The fixed TrureTuring theorem realizes both properties with one S.",
+      "quantifiers": "A single outer existential S binds divergence and infinitely many cycles. The seed is quantified inside the divergence conjunct.",
+      "scope_and_credit": "Vasilyev posed this proposition in Question 7.3 and repeated it in Remark 4.4. TrureTuring supplies the affirmative theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "397bd4e7851936fc25122fb57e9d94fb1d2b419ffaeff1f56918f46f26de3248",
+  "repository": "lean4human/L4H-20261210-132051-BA74-VasilyevCyclesAndDivergenceQuestion73",
+  "reviewer_operation": "site-review-Y3nwZG72MfqXLeIn_jX9jAvJwZxrM4nzenTzv4HEFBg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 32 question requires one map with both infinitely many cycles and a divergent orbit. The p. 1 domain, Definition 1.1 and the p. 2 orbit paragraph, and the cycle argument on p. 7 fix the definitions used in both languages and Lean. Proposition 4.3 and Remark 4.4 give the bounded and finite-cycle contexts and the latter repeats the open question. The Chinese manuscript now presents the return equation as a consequence of least positive period. The single outer set quantifier, eventual growth at every bound, and infinite image of positive periodic points cover the full source question. Vasilyev is credited with the question and TrureTuring with the affirmative theorem.",
+  "source_digest": "7b77592eb14f7789e1c1e252eff9041785189a116ea2681084352ac9a558ff15",
+  "target_id": "proposition"
+}
