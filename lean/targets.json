@@ -31,8 +31,8 @@
         "locator": "§7, Question 7.3 under “Cycles,” printed and PDF p. 32. The parenthetical points to Remark 4.4 on pp. 18–19, whose final sentence leaves this case open.",
         "path": "README.md",
         "prior_credit": "Oleg Vasilyev posed Question 7.3 and established finite-cycle coexistence with divergent orbits in Remark 4.4. TrureTuring (The Omega Institute) answered Question 7.3 affirmatively in VasilyevCyclesAndDivergence.vasilyev_question73 at the cited commit. Its set gives divergence from 1 and infinitely many distinct positive cycles.",
-        "revision": "d183517e28ad5f847d6c4e72a20025f8eddd4065",
-        "sha256": "d69b6676169322f3f4f4c2c51c43eef7f04acfee06e061972f396cb7e0f3342c"
+        "revision": "321a74984e4daf7c5b5063acc085e8b7bd64d3f1",
+        "sha256": "7b77592eb14f7789e1c1e252eff9041785189a116ea2681084352ac9a558ff15"
       },
       "state": "preparing",
       "target_digest": "e21b38a963795351e79eeb8e548949af2d87b5585935e6e96ee8faeff5d36a00"
