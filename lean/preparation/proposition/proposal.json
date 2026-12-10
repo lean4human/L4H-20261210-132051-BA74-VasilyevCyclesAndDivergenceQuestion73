@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$ be the positive integers.",
+      "id": "positive-domain",
+      "lean_fragment": "def VasilyevQuestion73.P : Set ℕ := {x | 0 < x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nU(x)=\\left\\lceil\\frac{3x}{2}\\right\\rceil,\\qquad\nD(x)=\\left\\lceil\\frac{x}{2}\\right\\rceil.\n$$\n$$\nU(x)=x+\\left\\lceil\\frac{x}{2}\\right\\rceil,\\qquad\nD(x)=x-\\left\\lfloor\\frac{x}{2}\\right\\rfloor.\n$$",
+      "id": "rounded-steps",
+      "lean_fragment": "def VasilyevQuestion73.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The ceiling of half of the input, using natural division. -/\ndef VasilyevQuestion73.D (x : ℕ) : ℕ := (x + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT_S(x)=\n\\begin{cases}\nU(x) & x\\in S,\\\\\nD(x) & x\\notin S.\n\\end{cases}\n$$",
+      "id": "membership-map",
+      "lean_fragment": "noncomputable def VasilyevQuestion73.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevQuestion73.U x else VasilyevQuestion73.D x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An orbit diverges when its values eventually exceed every finite bound.",
+      "id": "divergent-orbit",
+      "lean_fragment": "    (∃ x : ℕ, 0 < x ∧\n      Filter.Tendsto (fun n : ℕ => (VasilyevQuestion73.T S)^[n] x)\n        Filter.atTop Filter.atTop) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "如果 $x\\in P$ 的最小正周期为 $p$，那么 $T_S^p(x)=x$，其周期为 $(x,T_S(x),\\ldots,T_S^{p-1}(x))$。循环移位后的元组代表同一个周期。",
+      "id": "distinct-cycles",
+      "lean_fragment": "    Set.Infinite (Function.periodicOrbit (VasilyevQuestion73.T S) ''\n      {x : ℕ | 0 < x ∧ x ∈ Function.periodicPts (VasilyevQuestion73.T S)})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a set $S\\subseteq P$ such that the same map $T_S$ has infinitely many distinct cycles and has a positive starting point $x_0\\in P$ with $\\displaystyle\\lim_{n\\to\\infty}T_S^{n}(x_0)=+\\infty$?",
+      "id": "simultaneous-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ S : Set ℕ, S ⊆ VasilyevQuestion73.P ∧\n    (∃ x : ℕ, 0 < x ∧\n      Filter.Tendsto (fun n : ℕ => (VasilyevQuestion73.T S)^[n] x)\n        Filter.atTop Filter.atTop) ∧\n    Set.Infinite (Function.periodicOrbit (VasilyevQuestion73.T S) ''\n      {x : ℕ | 0 < x ∧ x ∈ Function.periodicPts (VasilyevQuestion73.T S)})",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-321a74984e4daf7c5b5063acc085e8b7bd64d3f1",
+  "reading": {
+    "en": {
+      "contribution": "The formalization asks for one positive-integer subset whose map has both a positive orbit tending to infinity and infinitely many cycles counted up to cyclic rotation.",
+      "credit": "Oleg Vasilyev posed Question 7.3 and established its finite-cycle context. TrureTuring (The Omega Institute) gives an affirmative answer in vasilyev_question73 at the cited commit.",
+      "motivation": "Proposition 4.3 realizes infinitely many prescribed disjoint cycles in a bounded map. Remark 4.4 gives coexistence for finite cycle counts. Question 7.3 asks about coexistence for infinitely many cycles.",
+      "statement": "Does there exist a set $S\\subseteq P$ such that the same map $T_S$ has infinitely many distinct cycles and has a positive starting point $x_0\\in P$ with $\\displaystyle\\lim_{n\\to\\infty}T_S^{n}(x_0)=+\\infty$?",
+      "title": "Vasilyev’s Question 7.3 on infinitely many cycles and a divergent orbit"
+    },
+    "zh": {
+      "contribution": "形式化命题要求一个正整数子集确定的映射同时有一条趋于正无穷的正整数轨道，并有无限多个按循环移位计数的周期。",
+      "credit": "奥列格·瓦西里耶夫提出问题 7.3，并在备注 4.4 给出有限周期情形。TrureTuring（The Omega Institute）在所引提交的 vasilyev_question73 定理中给出肯定解答。",
+      "motivation": "原文命题 4.3 可在有界映射中实现无限多个预先指定的互不相交周期。备注 4.4 给出有限周期与发散轨道共存的情形。问题 7.3 询问无限多个周期能否与发散轨道共存。",
+      "statement": "是否存在集合 $S\\subseteq P$，使同一个映射 $T_S$ 同时有无限多个互异的周期，并且存在正整数起点 $x_0\\in P$ 满足 $\\displaystyle\\lim_{n\\to\\infty}T_S^{n}(x_0)=+\\infty$？",
+      "title": "无限多个周期与发散轨道能否共存（瓦西里耶夫问题 7.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-132051-BA74-VasilyevCyclesAndDivergenceQuestion73",
+  "review_scope": {
+    "boundary_cases": "The smallest positive input has successors U(1) = 2 and D(1) = 1. Positive fixed points count as cycles. The positivity guard excludes zero.",
+    "correspondence": {
+      "conclusion": "One S yields an orbit tending to positive infinity and infinitely many cycles with cyclic rotations identified.",
+      "correspondence": "Lean represents positivity by 0 < x, ceiling steps by natural division, divergence by iteration and Tendsto atTop atTop, and distinct cycles by the infinite periodicOrbit image.",
+      "definitions": "The positive domain is introduced on p. 1. Definition 1.1 gives the ceiling steps and membership rule. The orbit paragraph on p. 2 and the cycle argument on p. 7 fix the remaining conventions.",
+      "hypotheses": "S ranges over arbitrary subsets of the positive integers. The orbit starts at a positive natural, and the cycles counted have positive representatives.",
+      "reviewer": "site-review-Y3nwZG72MfqXLeIn_jX9jAvJwZxrM4nzenTzv4HEFBg",
+      "scope": "Question 7.3 is one existential coexistence claim. The reference to Remark 4.4 repeats it. Questions 7.7 and 7.8 address force-divergence and probability, respectively.",
+      "source_statement": "Question 7.3 on p. 32 of arXiv:2611.20344v2 asks “Is there a map with infinitely many cycles and a divergent orbit (Theorem 4.4)?” The reference points to the item printed as Remark 4.4 on pp. 18–19."
+    },
+    "dependencies": "The target defines the map locally and uses Mathlib.Dynamics.PeriodicPts.Defs and Mathlib.Order.Filter.AtTopBot.Basic. The affirmative solution invokes the fixed TrureTuring declaration.",
+    "domains": "The Nat-valued map preserves positive inputs for either step. Iteration uses natural time starting at zero, and each positive return time is a natural.",
+    "nonvacuity": "The all-down and all-up maps realize a cycle and a divergent orbit, respectively. The fixed TrureTuring result supplies a common S for the two full requirements.",
+    "preparer": "site-publication-321a74984e4daf7c5b5063acc085e8b7bd64d3f1",
+    "reviewer": "site-review-Y3nwZG72MfqXLeIn_jX9jAvJwZxrM4nzenTzv4HEFBg",
+    "source_sha256": "7b77592eb14f7789e1c1e252eff9041785189a116ea2681084352ac9a558ff15",
+    "target_digest": "e21b38a963795351e79eeb8e548949af2d87b5585935e6e96ee8faeff5d36a00"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.3 under “Cycles,” printed and PDF p. 32. The parenthetical points to Remark 4.4 on pp. 18–19, whose final sentence leaves this case open.",
+    "path": "README.md",
+    "prior_credit": "Oleg Vasilyev posed Question 7.3 and established finite-cycle coexistence with divergent orbits in Remark 4.4. TrureTuring (The Omega Institute) answered Question 7.3 affirmatively in VasilyevCyclesAndDivergence.vasilyev_question73 at the cited commit. Its set gives divergence from 1 and infinitely many distinct positive cycles.",
+    "revision": "321a74984e4daf7c5b5063acc085e8b7bd64d3f1",
+    "sha256": "7b77592eb14f7789e1c1e252eff9041785189a116ea2681084352ac9a558ff15"
+  },
+  "source_digest": "7b77592eb14f7789e1c1e252eff9041785189a116ea2681084352ac9a558ff15",
+  "sources": {
+    "README.md": {
+      "sha256": "7b77592eb14f7789e1c1e252eff9041785189a116ea2681084352ac9a558ff15"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Dynamics.PeriodicPts.Defs\nimport Mathlib.Order.Filter.AtTopBot.Basic\n\nopen scoped Function\n\n/- The definitions of P, U, D, and T follow the Apache-2.0 TrureTuring module\n   D5.S1.Dynamics.Recurrence.VasilyevForceDivergenceRefutation. -/\n\n/-- The positive integers inside the natural numbers. -/\ndef VasilyevQuestion73.P : Set ℕ := {x | 0 < x}\n\n/-- The ceiling of three halves of the input, using natural division. -/\ndef VasilyevQuestion73.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The ceiling of half of the input, using natural division. -/\ndef VasilyevQuestion73.D (x : ℕ) : ℕ := (x + 1) / 2\n\n/-- The map goes up at members of S and down elsewhere. -/\nnoncomputable def VasilyevQuestion73.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevQuestion73.U x else VasilyevQuestion73.D x\n\n/-- The proposition asked in Question 7.3 of arXiv:2611.20344v2. -/\ndef wishpool_target_prop : Prop :=\n  ∃ S : Set ℕ, S ⊆ VasilyevQuestion73.P ∧\n    (∃ x : ℕ, 0 < x ∧\n      Filter.Tendsto (fun n : ℕ => (VasilyevQuestion73.T S)^[n] x)\n        Filter.atTop Filter.atTop) ∧\n    Set.Infinite (Function.periodicOrbit (VasilyevQuestion73.T S) ''\n      {x : ℕ | 0 < x ∧ x ∈ Function.periodicPts (VasilyevQuestion73.T S)})\n",
+    "state": "preparing",
+    "target_digest": "e21b38a963795351e79eeb8e548949af2d87b5585935e6e96ee8faeff5d36a00"
+  },
+  "target_id": "proposition"
+}
