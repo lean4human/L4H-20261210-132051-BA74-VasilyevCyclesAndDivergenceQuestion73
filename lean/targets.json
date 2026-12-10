@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-132051-BA74-VasilyevCyclesAndDivergenceQuestion73",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a set $S\\subseteq P$ such that the same map $T_S$ has infinitely many distinct cycles and has a positive starting point $x_0\\in P$ with $\\displaystyle\\lim_{n\\to\\infty}T_S^{n}(x_0)=+\\infty$?",
+          "title": "Vasilyev’s Question 7.3 on infinitely many cycles and a divergent orbit",
+          "value": "Infinitely many prescribed cycles can occur in a bounded map. The question asks whether infinitely many cycles can also coexist with an orbit escaping to infinity under one choice of the step directions."
+        },
+        "zh": {
+          "statement": "是否存在集合 $S\\subseteq P$，使同一个映射 $T_S$ 同时有无限多个互异的周期，并且存在正整数起点 $x_0\\in P$ 满足 $\\displaystyle\\lim_{n\\to\\infty}T_S^{n}(x_0)=+\\infty$？",
+          "title": "无限多个周期与发散轨道能否共存（瓦西里耶夫问题 7.3）",
+          "value": "原文可在一个有界映射中实现无穷多个指定周期。本题考察同一组步进方向能否使无限多个周期与一条趋于无穷大的轨道共存。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.3 under “Cycles,” printed and PDF p. 32. The parenthetical points to Remark 4.4 on pp. 18–19, whose final sentence leaves this case open.",
+        "path": "README.md",
+        "prior_credit": "Oleg Vasilyev posed Question 7.3 and established finite-cycle coexistence with divergent orbits in Remark 4.4. TrureTuring (The Omega Institute) answered Question 7.3 affirmatively in VasilyevCyclesAndDivergence.vasilyev_question73 at the cited commit. Its set gives divergence from 1 and infinitely many distinct positive cycles.",
+        "revision": "d183517e28ad5f847d6c4e72a20025f8eddd4065",
+        "sha256": "d69b6676169322f3f4f4c2c51c43eef7f04acfee06e061972f396cb7e0f3342c"
+      },
+      "state": "preparing",
+      "target_digest": "e21b38a963795351e79eeb8e548949af2d87b5585935e6e96ee8faeff5d36a00"
+    }
+  }
 }
